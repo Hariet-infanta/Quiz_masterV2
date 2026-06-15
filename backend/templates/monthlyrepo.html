@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Quiz Report</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+        .footer {
+            margin-top: 20px;
+            font-style: italic;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hi {{ name }} 👋</h2>
+        <p>Here's your activity summary for the month:</p>
+
+        <ul>
+            <li><strong>Total Quizzes Taken:</strong> {{ total_quizzes }}</li>
+            <li><strong>Average Score:</strong> {{ avg_score }}</li>
+        </ul>
+
+        <h3>📋 Quiz Attempts:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz Name</th>
+                    <th>Score</th>
+                    <th>Time Taken (mins)</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in quiz_details %}
+                <tr>
+                    <td>{{ q.quiz_name }}</td>
+                    <td>{{ q.score }}</td>
+                    <td>{{ q.time }}</td>
+                    <td>{{ q.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p class="footer">
+            Keep learning and growing! 🌱<br>
+            – QuizMaster Team
+        </p>
+    </div>
+</body>
+</html>
